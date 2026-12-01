@@ -1,0 +1,5 @@
+out/
+*.wixpdb
+*.tmp
+*.user
+.vs/

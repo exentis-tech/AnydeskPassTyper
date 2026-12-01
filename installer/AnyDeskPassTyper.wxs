@@ -1,0 +1,46 @@
+<!--
+  AnyDesk PassTyper - MSI (WiX v4 / v5) - Developed by Marwen Mahmoud
+  https://github.com/exentis-tech/AnydeskPassTyper
+  Build:  wix build -arch x64 -d Version=2.0.0 -b out -b assets -o out\AnyDeskPassTyper.msi installer\AnyDeskPassTyper.wxs
+  Silent install:    msiexec /i AnyDeskPassTyper.msi /qn
+  Silent uninstall:  msiexec /x AnyDeskPassTyper.msi /qn
+  Keep UpgradeCode constant forever; bump Version for each release.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="AnyDesk PassTyper"
+           Manufacturer="Marwen Mahmoud"
+           Version="$(var.Version)"
+           UpgradeCode="48dfbf19-25d1-4e35-adb6-108bf3bc1b53"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPCOMMENTS" Value="Types stored admin credentials into AnyDesk remote sessions." />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPCONTACT" Value="Marwen Mahmoud" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/exentis-tech/AnydeskPassTyper" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/exentis-tech/AnydeskPassTyper/issues" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="AnyDesk PassTyper" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="AnyDesk PassTyper">
+      <Component Id="AppExe" Directory="INSTALLFOLDER">
+        <File Id="AnyDeskPassTyperExe" Source="AnyDeskPassTyper.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut"
+                    Directory="ProgramMenuFolder"
+                    Name="AnyDesk PassTyper"
+                    Description="Type admin credentials into AnyDesk sessions"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="AppIcon"
+                    Advertise="yes" />
+        </File>
+      </Component>
+    </Feature>
+  </Package>
+</Wix>
