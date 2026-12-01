@@ -181,11 +181,12 @@ build.cmd
 - **Code signing** (recommended for enterprise): `set SIGN_THUMBPRINT=<certificate thumbprint>` before running `build.cmd`.
 
 ### CI / releases
-[GitHub Actions](.github/workflows/build.yml) builds the exe and MSI on every push. To publish a release:
+[GitHub Actions](.github/workflows/build.yml) builds the exe and MSI on every push (download them from the run's **Artifacts**).
+To publish a release, open **Releases → Draft a new release**, create the tag `v2.0.0`, then **Publish**. You can also push a tag:
 ```bash
 git tag v2.0.0 && git push origin v2.0.0
 ```
-The workflow attaches `AnyDeskPassTyper.exe` and `AnyDeskPassTyper.msi` to the GitHub release.
+The workflow then builds and attaches `AnyDeskPassTyper.exe` and `AnyDeskPassTyper.msi` to the release.
 
 ## Project structure
 ```
